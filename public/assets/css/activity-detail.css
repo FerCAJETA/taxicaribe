@@ -1,0 +1,45 @@
+/* =========================================
+   HERO BANNER (Estilo Thomas More)
+   ========================================= */
+.hero-activity-detail {
+    width: 100%;
+    height: 60vh; /* Altura fija: 60% de la pantalla */
+    min-height: 450px; /* Altura mínima para móviles */
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    position: relative;
+    /* Quitamos el parallax por ahora para asegurar que se vea bien */
+}
+
+/* =========================================
+   TARJETA DE RESERVA (STICKY)
+   ========================================= */
+.activity-booking-card {
+    position: sticky;
+    top: 100px;
+    z-index: 10;
+    border: 1px solid rgba(0,0,0,0.08) !important;
+    box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.08) !important;
+}
+
+/* =========================================
+   ESTILOS GENERALES
+   ========================================= */
+.text-orange { color: #000000; }
+.text-accent { color: var(--color-acento, #1A3C5E); }
+
+.activity-list li {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 0.5rem;
+}
+
+.border-dashed {
+    border-style: dashed !important;
+    border-width: 2px !important;
+    border-color: #e9ecef !important;
+}
+
+.payment-icons i { transition: 0.3s; color: #adb5bd; }
+.payment-icons i:hover { color: #555; }
