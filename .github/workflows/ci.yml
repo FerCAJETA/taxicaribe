@@ -1,0 +1,39 @@
+name: CI - Calidad y Compilacion Taxicaribe
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: Validar e instalar dependencias PHP
+        run: |
+          composer validate --no-check-publish
+          composer install --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Verificar sintaxis PHP (Lint)
+        run: find app routes -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Auditoria de vulnerabilidades (Composer Audit)
+        run: composer audit --no-interaction || true
+
+      - name: Configurar Node.js y compilar assets con Vite
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: |
+          npm install
+          npm run build

@@ -65,7 +65,7 @@ Route::get('/mi-cuenta', function () {
     if (!session()->has('cliente_id')) {
         return redirect('/login');
     }
-    return "<h1>Bienvenido a tu panel, " . session('cliente_nombre') . "</h1>
+    return "<h1>Bienvenido a tu panel, " . e(session('cliente_nombre')) . "</h1>
             <p>Aquí pronto verás tus reservas.</p>
             <a href='/logout'>Cerrar Sesión</a>";
 });
