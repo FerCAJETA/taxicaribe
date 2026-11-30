@@ -83,4 +83,5 @@ Una vez superadas las validaciones, **Railway** construye y publica la aplicaci�
 
 ## Control de Versiones
 
+Estado: Entorno de producción activo con integración continua.
 El historial detallado de lanzamientos y mejoras se documenta bajo el estándar **SemVer** en el archivo [`CHANGELOG.md`](./CHANGELOG.md).
